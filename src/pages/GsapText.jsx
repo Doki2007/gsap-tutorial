@@ -1,5 +1,25 @@
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+
 const GsapText = () => {
   // TODO: Implement gsap text animation
+  useGSAP(() => {
+    gsap.to('#text', {
+      ease: 'power1.inOut',
+      opacity: 1,
+      y: 10,
+    })
+
+    gsap.fromTo('.para', {
+      opacity: 0,
+      y: 10,
+    }, {
+      opacity: 1,
+      y:0,
+      delay: 0.5,
+      stagger: 0.5,
+    })
+  }, [])
 
   return (
     <main>
